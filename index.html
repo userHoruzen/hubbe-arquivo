@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Hubbe Archive</title>
 
 <style>
@@ -11,74 +12,133 @@
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    background: #f4f3f1;
-    color: #292929;
-    font-family: Arial, sans-serif;
+:root {
+    --brown: #825750;
+    --brown-dark: #703e30;
+    --brown-light: #a77b70;
+    --background: #f3efec;
+    --white: #ffffff;
+    --text: #45403e;
+    --border: #e6dcd7;
 }
 
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==================================
+   CABEÇALHO
+================================== */
+
 header {
-    background: #292929;
-    color: white;
-    padding: 28px 20px;
+    background: var(--white);
+    border-bottom: 4px solid var(--brown);
+    padding: 22px 15px 18px;
     text-align: center;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 27px;
-    letter-spacing: 1px;
+.logo {
+    display: block;
+    width: 180px;
+    max-width: 70%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
 }
 
-header p {
-    margin: 8px 0 0;
-    color: #c9c9c9;
-    font-size: 13px;
+.subtitle {
+    margin-top: 9px;
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
 }
+
+/* ==================================
+   CONTEÚDO PRINCIPAL
+================================== */
 
 main {
-    max-width: 1150px;
+    max-width: 1180px;
     margin: 30px auto;
-    padding: 0 20px;
+    padding: 0 22px;
 }
 
 .search {
     width: 100%;
     padding: 13px 16px;
-    border: 1px solid #ddd;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
     border-radius: 7px;
+    background: white;
+    color: var(--text);
     font-size: 14px;
-    margin-bottom: 20px;
+    outline: none;
+    transition: border 0.2s;
 }
+
+.search:focus {
+    border-color: var(--brown);
+}
+
+.search::placeholder {
+    color: #aaa09b;
+}
+
+/* ==================================
+   CATEGORIAS
+================================== */
 
 .categories {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    justify-content: center;
+    gap: 9px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
     margin-bottom: 25px;
 }
 
 .category {
-    border: 0;
+    border: 1px solid var(--brown);
     background: white;
-    color: #555;
-    padding: 10px 15px;
+    color: var(--brown);
+    padding: 10px 22px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    transition: 0.2s;
 }
 
-.category.active,
-.category:hover {
-    background: #704d43;
+.category:hover,
+.category.active {
+    background: var(--brown);
     color: white;
 }
 
+/* ==================================
+   TÍTULO DA SECÇÃO
+================================== */
+
 .section-title {
-    font-size: 19px;
-    margin-bottom: 18px;
+    color: var(--brown-dark);
+    font-size: 17px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 17px;
 }
+
+/* ==================================
+   GALERIA DE IMAGENS
+================================== */
 
 .gallery {
     display: grid;
@@ -87,76 +147,202 @@ main {
 }
 
 .image-card {
-    background: white;
-    border: 1px solid #e8e5e2;
-    border-radius: 8px;
+    position: relative;
     overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.image-card img {
-    display: block;
+.image-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(80, 48, 38, 0.12);
+}
+
+.image-preview {
+    position: relative;
     width: 100%;
     height: 165px;
-    object-fit: contain;
-    background: #eee;
-    padding: 8px;
-}
-
-.image-info {
-    padding: 12px;
-}
-
-.image-name {
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.image-actions {
-    display: flex;
-    gap: 7px;
-}
-
-.image-actions button {
-    flex: 1;
-    padding: 8px 5px;
-    border: 0;
-    border-radius: 5px;
-    background: #704d43;
-    color: white;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #eee9e6;
     cursor: pointer;
-    font-size: 11px;
 }
 
-.image-actions button:hover {
-    background: #51372f;
+.image-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
 }
+
+/* ==================================
+   BOTÃO COPIAR
+================================== */
+
+.copy-button {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 7px 14px;
+    background: rgba(60, 39, 33, 0.78);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.copy-button:hover {
+    background: rgba(112, 62, 48, 0.97);
+    transform: scale(1.04);
+}
+
+/* ==================================
+   MENSAGEM SEM RESULTADOS
+================================== */
 
 .empty {
     grid-column: 1 / -1;
-    text-align: center;
     background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
     padding: 45px 20px;
-    border-radius: 8px;
-    color: #777;
-    font-size: 14px;
+    text-align: center;
+    color: #92847e;
+    font-size: 13px;
 }
 
+/* ==================================
+   VISUALIZAÇÃO DA IMAGEM
+================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(25, 19, 17, 0.82);
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    cursor: zoom-out;
+}
+
+.modal.open {
+    display: flex;
+    animation: fadeIn 0.18s ease;
+}
+
+.modal img {
+    display: block;
+    max-width: 90vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 5px solid white;
+    border-radius: 5px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.35);
+    cursor: default;
+}
+
+.modal-close {
+    position: absolute;
+    top: 17px;
+    right: 23px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: rgba(255,255,255,0.28);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ==================================
+   RODAPÉ
+================================== */
+
 footer {
+    margin-top: 55px;
+    padding: 20px 15px;
+    background: var(--brown-dark);
+    color: rgba(255,255,255,0.85);
     text-align: center;
-    color: #999;
-    font-size: 11px;
-    padding: 30px 15px;
+    font-size: 12px;
+}
+
+footer strong {
+    color: white;
+}
+
+/* ==================================
+   RESPONSIVO
+================================== */
+
+@media (max-width: 600px) {
+    main {
+        padding: 0 13px;
+        margin-top: 20px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .image-preview {
+        height: 135px;
+    }
+
+    .category {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .modal {
+        padding: 15px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- CABEÇALHO -->
+
 <header>
-    <h1>HUBBE ARCHIVE</h1>
-    <p>Arquivo de recursos visuais do Hubbe Hotel</p>
+    <img
+        class="logo"
+        src="https://hubbe.biz/build/assets/hubbeU-z1nE5kiA.gif"
+        alt="Hubbe"
+    >
+
+    <div class="subtitle">
+        Archive · Recursos Visuais
+    </div>
 </header>
+
+
+<!-- CONTEÚDO -->
 
 <main>
 
@@ -169,60 +355,78 @@ footer {
 
     <nav class="categories" id="categories"></nav>
 
-    <h2 class="section-title" id="sectionTitle">Todas as imagens</h2>
+    <h2 class="section-title" id="sectionTitle">
+        TopStories
+    </h2>
 
     <section class="gallery" id="gallery"></section>
 
 </main>
 
+
+<!-- VISUALIZAÇÃO AMPLIADA -->
+
+<div class="modal" id="modal">
+
+    <button
+        class="modal-close"
+        id="modalClose"
+        aria-label="Fechar"
+    >&times;</button>
+
+    <img id="modalImage" src="" alt="Imagem ampliada">
+
+</div>
+
+
+<!-- RODAPÉ -->
+
 <footer>
-    HUBBE ARCHIVE · Arquivo de recursos visuais
+    Desenvolvido por <strong>Manchete</strong>
 </footer>
+
 
 <script>
 
 // ==================================
-// CATEGORIAS DO ARQUIVO
+// CATEGORIAS
 // ==================================
 
 const categories = [
-    "Newsheaders",
-    "Setinhas",
-    "Ícones",
-    "Emblemas",
-    "Fundos",
-    "Molduras",
-    "Outros"
+    "TopStories",
+    "Setas",
+    "Molduras"
 ];
 
 
 // ==================================
-// IMAGENS DO ARQUIVO
+// IMAGENS
+// ADICIONA NOVAS IMAGENS AQUI
 // ==================================
 
 const images = [
 
     {
-        name: "Newsheader 01",
-        category: "Newsheaders",
+        name: "TopStory 01",
+        category: "TopStories",
         url: "https://i.imgur.com/NtnVjCO.png"
     },
 
     {
-        name: "Newsheader 02",
-        category: "Newsheaders",
+        name: "TopStory 02",
+        category: "TopStories",
         url: "https://i.imgur.com/knRDYBU.png"
     },
 
     {
-        name: "Newsheader 03",
-        category: "Newsheaders",
+        name: "TopStory 03",
+        category: "TopStories",
         url: "https://i.imgur.com/Unu6P3P.png"
     },
 
     {
-        name: "Newsheader 04",
-        category: "Newsheaders",
+        name: "TopStory 04",
+        category: "TopStories",
         url: "https://i.imgur.com/V2vszua.png"
     }
 
@@ -230,120 +434,246 @@ const images = [
 
 
 // ==================================
-// FUNCIONAMENTO DO SITE
+// ELEMENTOS
 // ==================================
 
-let activeCategory = "Todas";
+let activeCategory = "TopStories";
 
 const categoriesElement = document.getElementById("categories");
 const gallery = document.getElementById("gallery");
 const search = document.getElementById("search");
 const sectionTitle = document.getElementById("sectionTitle");
 
+const modal = document.getElementById("modal");
+const modalImage = document.getElementById("modalImage");
+const modalClose = document.getElementById("modalClose");
+
+
+// ==================================
+// CATEGORIAS
+// ==================================
+
 function renderCategories() {
+
     categoriesElement.innerHTML = "";
 
-    ["Todas", ...categories].forEach(category => {
+    categories.forEach(category => {
+
         const button = document.createElement("button");
 
         button.className =
-            "category" + (activeCategory === category ? " active" : "");
+            "category" +
+            (activeCategory === category ? " active" : "");
 
         button.textContent = category;
 
         button.onclick = () => {
+
             activeCategory = category;
+
             renderCategories();
             renderImages();
+
         };
 
         categoriesElement.appendChild(button);
+
     });
+
 }
 
+
+// ==================================
+// GALERIA
+// ==================================
+
 function renderImages() {
+
     gallery.innerHTML = "";
 
-    const term = search.value.toLowerCase();
+    const term = search.value.toLowerCase().trim();
 
     const filtered = images.filter(image => {
+
         const matchesCategory =
-            activeCategory === "Todas" ||
             image.category === activeCategory;
 
         const matchesSearch =
-            image.name.toLowerCase().includes(term) ||
-            image.category.toLowerCase().includes(term);
+            image.name.toLowerCase().includes(term);
 
         return matchesCategory && matchesSearch;
+
     });
 
-    sectionTitle.textContent =
-        activeCategory === "Todas" ? "Todas as imagens" : activeCategory;
+    sectionTitle.textContent = activeCategory;
 
     if (filtered.length === 0) {
+
         gallery.innerHTML = `
             <div class="empty">
                 Ainda não existem imagens nesta categoria.
             </div>
         `;
+
         return;
+
     }
 
     filtered.forEach(image => {
+
         const card = document.createElement("article");
         card.className = "image-card";
+
+        const preview = document.createElement("div");
+        preview.className = "image-preview";
 
         const img = document.createElement("img");
         img.src = image.url;
         img.alt = image.name;
         img.loading = "lazy";
 
-        const info = document.createElement("div");
-        info.className = "image-info";
+        img.onerror = () => {
+            img.alt = "Não foi possível carregar esta imagem";
+        };
 
-        const name = document.createElement("div");
-        name.className = "image-name";
-        name.textContent = image.name;
-
-        const actions = document.createElement("div");
-        actions.className = "image-actions";
+        img.onclick = () => openModal(image.url);
 
         const copyButton = document.createElement("button");
-        copyButton.textContent = "Copiar imagem";
-        copyButton.onclick = () => copyImage(image.url, copyButton);
 
-        const openButton = document.createElement("button");
-        openButton.textContent = "Abrir imagem";
-        openButton.onclick = () => window.open(image.url, "_blank");
+        copyButton.className = "copy-button";
+        copyButton.textContent = "Copiar";
 
-        actions.append(copyButton, openButton);
-        info.append(name, actions);
-        card.append(img, info);
+        copyButton.onclick = (event) => {
+
+            event.stopPropagation();
+
+            copyImage(image.url, copyButton);
+
+        };
+
+        preview.appendChild(img);
+        preview.appendChild(copyButton);
+
+        card.appendChild(preview);
+
         gallery.appendChild(card);
+
     });
+
 }
 
+
+// ==================================
+// ABRIR IMAGEM NO PRÓPRIO SITE
+// ==================================
+
+function openModal(url) {
+
+    modalImage.src = url;
+
+    modal.classList.add("open");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+// ==================================
+// FECHAR IMAGEM
+// ==================================
+
+function closeModal() {
+
+    modal.classList.remove("open");
+
+    modalImage.src = "";
+
+    document.body.style.overflow = "";
+
+}
+
+modal.addEventListener("click", event => {
+
+    if (
+        event.target === modal ||
+        event.target === modalClose
+    ) {
+
+        closeModal();
+
+    }
+
+});
+
+modalImage.addEventListener("click", event => {
+    event.stopPropagation();
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+
+// ==================================
+// COPIAR IMAGEM
+// ==================================
+
 async function copyImage(url, button) {
+
+    const originalText = button.textContent;
+
     try {
+
         const response = await fetch(url);
-        if (!response.ok) throw new Error();
+
+        if (!response.ok) {
+            throw new Error("Falha ao carregar imagem");
+        }
 
         const blob = await response.blob();
 
+        if (!blob.type.startsWith("image/")) {
+            throw new Error("Formato de imagem inválido");
+        }
+
         await navigator.clipboard.write([
-            new ClipboardItem({ [blob.type]: blob })
+            new ClipboardItem({
+                [blob.type]: blob
+            })
         ]);
 
         button.textContent = "Copiada!";
-        setTimeout(() => button.textContent = "Copiar imagem", 1800);
+
+        setTimeout(() => {
+            button.textContent = originalText;
+        }, 1600);
 
     } catch (error) {
-        alert("Não foi possível copiar automaticamente. Abre a imagem e utiliza o botão direito > Copiar imagem.");
+
+        alert(
+            "Não foi possível copiar automaticamente. " +
+            "Experimenta abrir a imagem e utilizar o botão direito > Copiar imagem."
+        );
+
     }
+
 }
 
+
+// ==================================
+// PESQUISA
+// ==================================
+
 search.addEventListener("input", renderImages);
+
+
+// ==================================
+// INICIAR
+// ==================================
 
 renderCategories();
 renderImages();
