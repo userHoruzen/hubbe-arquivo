@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hubbe Archive</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f3f1;
+    color: #292929;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #292929;
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #c9c9c9;
+    font-size: 13px;
+}
+
+main {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.category {
+    border: 0;
+    background: white;
+    color: #555;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.category.active,
+.category:hover {
+    background: #704d43;
+    color: white;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 17px;
+}
+
+.image-card {
+    background: white;
+    border: 1px solid #e8e5e2;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.image-card img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: contain;
+    background: #eee;
+    padding: 8px;
+}
+
+.image-info {
+    padding: 12px;
+}
+
+.image-name {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.image-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.image-actions button {
+    flex: 1;
+    padding: 8px 5px;
+    border: 0;
+    border-radius: 5px;
+    background: #704d43;
+    color: white;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.image-actions button:hover {
+    background: #51372f;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: white;
+    padding: 45px 20px;
+    border-radius: 8px;
+    color: #777;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    padding: 30px 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HUBBE ARCHIVE</h1>
+    <p>Arquivo de recursos visuais do Hubbe Hotel</p>
+</header>
+
+<main>
+
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Pesquisar imagens..."
+    >
+
+    <nav class="categories" id="categories"></nav>
+
+    <h2 class="section-title" id="sectionTitle">Todas as imagens</h2>
+
+    <section class="gallery" id="gallery"></section>
+
+</main>
+
+<footer>
+    HUBBE ARCHIVE · Arquivo de recursos visuais
+</footer>
+
+<script>
+
+// ==================================
+// CATEGORIAS DO ARQUIVO
+// ==================================
+
+const categories = [
+    "Newsheaders",
+    "Setinhas",
+    "Ícones",
+    "Emblemas",
+    "Fundos",
+    "Molduras",
+    "Outros"
+];
+
+
+// ==================================
+// IMAGENS
+// ADICIONA NOVAS IMAGENS AQUI
+// ==================================
+
+const images = [
+
+    /*
+    EXEMPLO:
+
+    {
+        name: "Newsheader Natal",
+        category: "Newsheaders",
+        url: "https://i.imgur.com/EXEMPLO.png"
+    },
+
+    */
+
+];
+
+
+// ==================================
+// FUNCIONAMENTO DO SITE
+// ==================================
+
+let activeCategory = "Todas";
+
+const categoriesElement = document.getElementById("categories");
+const gallery = document.getElementById("gallery");
+const search = document.getElementById("search");
+const sectionTitle = document.getElementById("sectionTitle");
+
+function renderCategories() {
+    categoriesElement.innerHTML = "";
+
+    ["Todas", ...categories].forEach(category => {
+        const button = document.createElement("button");
+
+        button.className =
+            "category" + (activeCategory === category ? " active" : "");
+
+        button.textContent = category;
+
+        button.onclick = () => {
+            activeCategory = category;
+            renderCategories();
+            renderImages();
+        };
+
+        categoriesElement.appendChild(button);
+    });
+}
+
+function renderImages() {
+    gallery.innerHTML = "";
+
+    const term = search.value.toLowerCase();
+
+    const filtered = images.filter(image => {
+        const matchesCategory =
+            activeCategory === "Todas" ||
+            image.category === activeCategory;
+
+        const matchesSearch =
+            image.name.toLowerCase().includes(term) ||
+            image.category.toLowerCase().includes(term);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    sectionTitle.textContent =
+        activeCategory === "Todas" ? "Todas as imagens" : activeCategory;
+
+    if (filtered.length === 0) {
+        gallery.innerHTML = `
+            <div class="empty">
+                Ainda não existem imagens nesta categoria.
+            </div>
+        `;
+        return;
+    }
+
+    filtered.forEach(image => {
+        const card = document.createElement("article");
+        card.className = "image-card";
+
+        const img = document.createElement("img");
+        img.src = image.url;
+        img.alt = image.name;
+        img.loading = "lazy";
+
+        const info = document.createElement("div");
+        info.className = "image-info";
+
+        const name = document.createElement("div");
+        name.className = "image-name";
+        name.textContent = image.name;
+
+        const actions = document.createElement("div");
+        actions.className = "image-actions";
+
+        const copyButton = document.createElement("button");
+        copyButton.textContent = "Copiar imagem";
+        copyButton.onclick = () => copyImage(image.url, copyButton);
+
+        const openButton = document.createElement("button");
+        openButton.textContent = "Abrir imagem";
+        openButton.onclick = () => window.open(image.url, "_blank");
+
+        actions.append(copyButton, openButton);
+        info.append(name, actions);
+        card.append(img, info);
+        gallery.appendChild(card);
+    });
+}
+
+async function copyImage(url, button) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error();
+
+        const blob = await response.blob();
+
+        await navigator.clipboard.write([
+            new ClipboardItem({ [blob.type]: blob })
+        ]);
+
+        button.textContent = "Copiada!";
+        setTimeout(() => button.textContent = "Copiar imagem", 1800);
+
+    } catch (error) {
+        alert("Não foi possível copiar automaticamente. Abre a imagem e utiliza o botão direito > Copiar imagem.");
+    }
+}
+
+search.addEventListener("input", renderImages);
+
+renderCategories();
+renderImages();
+
+</script>
+
+</body>
+</html>
